@@ -189,7 +189,6 @@ def build_training_args(
         "per_device_eval_batch_size": eval_batch_size,
         "num_train_epochs": epochs,
         "learning_rate": lr,
-        "warmup_ratio": warmup_ratio,
         "weight_decay": weight_decay,
         "lr_scheduler_type": "cosine",
         "max_grad_norm": 1.0,
@@ -203,8 +202,13 @@ def build_training_args(
         "report_to": "none",
         "dataloader_num_workers": 0,
     }
+    if "warmup_ratio" in sig:
+        kwargs["warmup_ratio"] = warmup_ratio
+    elif "warmup_steps" in sig:
+        kwargs["warmup_steps"] = warmup_ratio
     if "save_safetensors" in sig:
         kwargs["save_safetensors"] = False
+    kwargs = {k: v for k, v in kwargs.items() if k in sig}
     return TrainingArguments(**kwargs)
 
 
