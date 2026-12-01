@@ -1,0 +1,6 @@
+﻿exp_id,seed,best_epoch,loss_fn,dev_macro_f1,full_macro_f1,unseen_macro_f1,f1_OFFENSIVE,f1_HATE
+E_YEN_ARCH_SQRT,42,7,sqrt_weighted_ce(sqrt),70.94,68.24,67.98,46.72,64.14
+E_YEN_ARCH_CBFACAL,42,4,cb_focal(effective),71.01,69.5,69.1,50.16,64.25
+E_YEN_ARCH_CBFACAL,43,3,cb_focal(effective),71.19,68.53,68.3,48.17,63.74
+E_YEN_ARCH_CBFACAL,44,2,cb_focal(effective),69.3,68.14,67.9,46.41,64.79
+E_YEN_ARCH_CBFACAL_RDROP,42,2,cb_focal(effective)+RDrop(0.5),70.65,66.64,66.47,46.92,60.77
