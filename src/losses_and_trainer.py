@@ -98,6 +98,13 @@ class ViHSDTrainer(Trainer):
         *args,
         **kwargs,
     ) -> None:
+        # Handle transformers 4.x (`tokenizer`) vs 5.x (`processing_class`) seamlessly
+        trainer_sig = inspect.signature(Trainer.__init__).parameters
+        if "tokenizer" in kwargs and "tokenizer" not in trainer_sig and "processing_class" in trainer_sig:
+            kwargs["processing_class"] = kwargs.pop("tokenizer")
+        elif "processing_class" in kwargs and "processing_class" not in trainer_sig and "tokenizer" in trainer_sig:
+            kwargs["tokenizer"] = kwargs.pop("processing_class")
+
         super().__init__(*args, **kwargs)
         self.loss_type = loss_type
         self.class_weights = class_weights
@@ -189,7 +196,6 @@ def build_training_args(
         "per_device_eval_batch_size": eval_batch_size,
         "num_train_epochs": epochs,
         "learning_rate": lr,
-        "warmup_ratio": warmup_ratio,
         "weight_decay": weight_decay,
         "lr_scheduler_type": "cosine",
         "max_grad_norm": 1.0,
@@ -203,9 +209,18 @@ def build_training_args(
         "report_to": "none",
         "dataloader_num_workers": 0,
     }
+    # transformers 4.x uses `warmup_ratio`; transformers 5.x removed `warmup_ratio` and accepts float ratio in `warmup_steps`
+    if "warmup_ratio" in sig:
+        kwargs["warmup_ratio"] = warmup_ratio
+    elif "warmup_steps" in sig:
+        kwargs["warmup_steps"] = float(warmup_ratio)
+
     if "save_safetensors" in sig:
         kwargs["save_safetensors"] = False
-    return TrainingArguments(**kwargs)
+
+    # Filter defensively so unknown args never crash across transformers 4.x / 5.x
+    safe_kwargs = {k: v for k, v in kwargs.items() if k in sig}
+    return TrainingArguments(**safe_kwargs)
 
 
 def get_early_stopping_callback(patience: int = 2) -> EarlyStoppingCallback:
