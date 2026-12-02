@@ -67,32 +67,42 @@ Pipeline chuẩn hóa ngôn ngữ mạng xã hội trong `src/preprocessing.py` 
 
 | Exp ID | Cấu hình Train | Seeds | Best Ep | Dev Macro F1 | Dev Acc | Full Test Macro F1 | Full Test Acc | Unseen Test Macro F1 | Unseen Test Acc | F1 OFFENSIVE | F1 HATE |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **`E_DUNG_TC2`** | Train gốc (`24,048` dòng) | 42, 43, 44 | `[...]` | `[...]%` | `[...]%` | `[...]% ± [...]%` | `[...]% ± [...]%` | `[...]% ± [...]%` | `[...]% ± [...]%` | `[...]%` | `[...]%` |
-| **`E_DUNG_TC2_DEDUP`** | Xóa rỗng + Khử trùng lặp majority (`22,440` dòng) | 42, 43, 44 | `[...]` | `[...]%` | `[...]%` | `[...]% ± [...]%` | `[...]% ± [...]%` | `[...]% ± [...]%` | `[...]% ± [...]%` | `[...]%` | `[...]%` |
+| **`E_DUNG_TC2`** | Train gốc (`24,048` dòng) | 42, 43, 44 | `8 / 3 / 2` | `70.67%` | `88.13%` | `66.82% ± 1.41%` | `87.63% ± 0.12%` | `66.55% ± 1.51%` | `87.09% ± 0.14%` | `43.69%` | `62.74%` |
+| **`E_DUNG_TC2_DEDUP`** | Xóa rỗng + Khử trùng lặp majority (`22,440` dòng) | 42, 43, 44 | `7 / 4 / 5` | `70.70%` | `87.98%` | `67.25% ± 0.62%` | `87.63% ± 0.40%` | `66.95% ± 0.63%` | `87.04% ± 0.44%` | `44.61%` | `63.16%` |
+
+`Best Ep` được ghi theo thứ tự seed `42 / 43 / 44`; Dev là trung bình ba seed, còn các chỉ số Full/Unseen Test là trung bình ± độ lệch chuẩn mẫu như log chạy ở Mục 5.
 
 - **Biểu đồ Learning Curves:** `reports/dung_learning_curves.png` (Train Loss, Validation Loss, Dev Macro F1, Dev Accuracy theo Epoch).
 - **Gói bàn giao Sync 1 cho Lam:** `reports/dung_results_for_lam.zip` + checkpoint `.zip` tốt nhất.
 
 ### 3.3. Tiểu mục Kết luận phần Tiền xử lý
 - **Chuẩn hóa mạng xã hội + Teencode v2 (`431` mục):** Giúp bảo toàn dấu hiệu từ lóng/thô tục bị biến dạng (kéo dài ký tự, viết tắt), đồng thời tránh nhiễu thay thế sai từ điển cũ nhờ cơ chế Longest-Match-First và ranh giới từ tiếng Việt.
-- **Tác động của khử trùng lặp Train (`DEDUP majority` vs giữ nguyên Train gốc):** `[Hoàn thiện 1–2 câu nhận xét so sánh trực tiếp Unseen Test Macro F1 & Full Test Macro F1 giữa E_DUNG_TC2 và E_DUNG_TC2_DEDUP sau khi có bảng số liệu Mục 5, từ đó chốt phương án đưa vào mô hình hợp nhất ở Sync 1]`.
+- **Tác động của khử trùng lặp Train (`DEDUP majority` vs giữ nguyên Train gốc):** DEDUP tăng Full Test Macro F1 từ `66.82%` lên `67.25%` (`+0.43` điểm %) và Unseen Test Macro F1 từ `66.55%` lên `66.95%` (`+0.40` điểm %), trong khi Full Test Accuracy gần như giữ nguyên (`87.63%`). Kết quả trung bình 3 seeds ủng hộ cấu hình DEDUP nhẹ, nhưng cần cân nhắc rằng Unseen Accuracy giảm `0.05` điểm %.
 
 ---
 
 ## 4. Phân Tích Lỗi (Error Analysis — Sau khi nhận `predictions_best.csv` từ Lam)
 
-> **Quy trình thực hiện (Mục 6 trong notebook):** Nạp `predictions_best.csv` → vẽ Confusion Matrix (`reports/error_confusion_matrix.png`) → trích phân tầng **50 câu dự đoán sai tiêu biểu** ra `reports/error_analysis_50_samples.csv` và phân loại theo **4 nhóm nguyên nhân**:
+> **Nguồn:** [`reports/predictions_best.csv`](./predictions_best.csv), gồm `6,680` dự đoán trên Full Test. Accuracy là `88.77%` (`5,930/6,680`), Macro F1 là `70.13%`; có `750` dự đoán sai (`11.23%`). Confusion matrix (hàng = nhãn thật, cột = nhãn dự đoán):
+
+| Nhãn thật \ Nhãn dự đoán | CLEAN | OFFENSIVE | HATE |
+|---|---:|---:|---:|
+| CLEAN | 5,263 | 108 | 177 |
+| OFFENSIVE | 161 | 200 | 83 |
+| HATE | 172 | 49 | 467 |
+
+F1 từng lớp từ file dự đoán: `CLEAN 94.45%`, `OFFENSIVE 49.94%`, `HATE 66.01%`. Cặp nhầm lẫn nhiều nhất là `CLEAN → HATE` (`177`), kế đến `HATE → CLEAN` (`172`) và `OFFENSIVE → CLEAN` (`161`).
+
+**Quy trình thực hiện (Mục 6 trong notebook):** Chạy bằng kernel Python local trong VS Code để đọc trực tiếp file theo đường dẫn workspace → vẽ Confusion Matrix (`reports/error_confusion_matrix.png`) → trích phân tầng **50 câu dự đoán sai tiêu biểu** ra `reports/error_analysis_50_samples.csv`. Kernel Colab ở `/content` không đọc được ổ `D:` của Windows; ô 6 không còn gọi upload.
+
+Lưu ý: `predictions_best.csv` chỉ chứa văn bản, nhãn thật và dự đoán; không có nhãn nguyên nhân. Bốn nhóm dưới đây cần người đọc thủ công 50 câu đã lấy mẫu, vì không thể suy ra đáng tin cậy chỉ từ cặp nhãn. Do ô 6 chưa chạy thành công trên Colab để tạo danh sách mẫu, số lượng theo nhóm và ví dụ được để chờ gán nhãn, không tự điền phỏng đoán.
 
 | Mã nhóm | Nhóm nguyên nhân | Mô tả đặc trưng | Số lượng (/50) | Tỷ lệ (%) |
 |---|---|---|---:|---:|
-| **(a)** | Từ lóng / teencode / ẩn dụ mới | Biến thể teencode chưa có trong từ điển, tiếng lóng mới, nói lái, từ viết tắt vùng miền | `[...]` | `[...]%` |
-| **(b)** | Thiếu ngữ cảnh hội thoại / mỉa mai | Câu ngắn, châm biếm, khen ngược hoặc cần ngữ cảnh bài đăng gốc để hiểu ý công kích | `[...]` | `[...]%` |
-| **(c)** | Ranh giới mục tiêu công kích (`OFFENSIVE` vs `HATE`) | Có từ ngữ thô tục/xúc phạm nhưng ranh giới giữa chửi bâng quơ (`OFFENSIVE`) và nhắm vào cá nhân/nhóm (`HATE`) không rõ ràng | `[...]` | `[...]%` |
-| **(d)** | Nhãn nhiễu gốc của bộ dữ liệu ViHSD | Độ đồng thuận gán nhãn gốc hạn chế (`kappa = 0.52`), nhãn vàng mâu thuẫn hoặc mơ hồ | `[...]` | `[...]%` |
+| **(a)** | Từ lóng / teencode / ẩn dụ mới | Biến thể teencode chưa có trong từ điển, tiếng lóng mới, nói lái, từ viết tắt vùng miền | Chờ gán nhãn | — |
+| **(b)** | Thiếu ngữ cảnh hội thoại / mỉa mai | Câu ngắn, châm biếm, khen ngược hoặc cần ngữ cảnh bài đăng gốc để hiểu ý công kích | Chờ gán nhãn | — |
+| **(c)** | Ranh giới mục tiêu công kích (`OFFENSIVE` vs `HATE`) | Có từ ngữ thô tục/xúc phạm nhưng ranh giới giữa chửi bâng quơ (`OFFENSIVE`) và nhắm vào cá nhân/nhóm (`HATE`) không rõ ràng | Chờ gán nhãn | — |
+| **(d)** | Nhãn nhiễu gốc của bộ dữ liệu ViHSD | Độ đồng thuận gán nhãn gốc hạn chế (`kappa = 0.52`), nhãn vàng mâu thuẫn hoặc mơ hồ | Chờ gán nhãn | — |
 
 ### Ví dụ minh họa 4 nhóm lỗi tiêu biểu
-*(Trích từ `reports/error_analysis_50_samples.csv` sau khi chạy Mục 6)*:
-- **Nhóm (a) — Từ lóng/ẩn dụ mới:** `"[Điền ví dụ thực tế]"` (True: `[...]` → Pred: `[...]`)
-- **Nhóm (b) — Thiếu ngữ cảnh/mỉa mai:** `"[Điền ví dụ thực tế]"` (True: `[...]` → Pred: `[...]`)
-- **Nhóm (c) — Ranh giới `OFFENSIVE` vs `HATE`:** `"[Điền ví dụ thực tế]"` (True: `[...]` → Pred: `[...]`)
-- **Nhóm (d) — Nhãn nhiễu gốc ViHSD:** `"[Điền ví dụ thực tế]"` (True: `[...]` → Pred: `[...]`)
+*(Điền sau khi gắn nhãn thủ công trong `reports/error_analysis_50_samples.csv`; không suy diễn nguyên nhân từ nhãn dự đoán.)*
