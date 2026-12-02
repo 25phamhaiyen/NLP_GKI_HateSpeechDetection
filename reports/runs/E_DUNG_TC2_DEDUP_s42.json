@@ -1,0 +1,27 @@
+{
+  "exp_id": "E_DUNG_TC2_DEDUP",
+  "author": "Dung",
+  "backbone": "vinai/phobert-base-v2",
+  "seed": 42,
+  "epochs_configured": 8,
+  "best_epoch": 7,
+  "preprocessing": "Teencode v2 + Elongation + Dedup majority (Train 22,440)",
+  "architecture": "PhoBERT-base-v2 (Linear Head)",
+  "loss_fn": "CrossEntropy (Cosine LR, EarlyStop)",
+  "postprocessing": "argmax",
+  "checkpoint_uri": "checkpoints/E_DUNG_TC2_DEDUP_s42_checkpoint.zip",
+  "dev_metrics": {
+    "macro_f1": 0.7084
+  },
+  "full_test_metrics": {
+    "macro_f1": 0.6708,
+    "accuracy": 0.8735,
+    "f1_OFFENSIVE": 0.4427,
+    "recall_OFFENSIVE": 0.0,
+    "f1_HATE": 0.6317
+  },
+  "unseen_test_metrics": {
+    "macro_f1": 0.6677
+  },
+  "delta_leakage": 0.0030999999999999917
+}
