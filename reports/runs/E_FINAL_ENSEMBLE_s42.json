@@ -1,0 +1,28 @@
+{
+  "exp_id": "E_FINAL_ENSEMBLE",
+  "author": "Lam+Dung+Yen",
+  "backbone": "PhoBERT-v2 (0.7) + ViSoBERT (0.3)",
+  "seed": 42,
+  "epochs_configured": 8,
+  "best_epoch": null,
+  "preprocessing": "Teencode v2 + Elongation (PyVi + Raw)",
+  "architecture": "Hybrid Soft-Voting Ensemble (2x ViHSDMultiLayerMSDClassifier)",
+  "loss_fn": "cb_focal (gamma=1.5, ls=0.05)",
+  "postprocessing": "Dev Threshold Tuning [1.0, 0.85, 1.1]",
+  "checkpoint_uri": "checkpoints/E_FINAL_PHOBERT_s43_checkpoint.zip + E_FINAL_VISOBERT_s43_checkpoint.zip",
+  "dev_metrics": {
+    "macro_f1": 0.735
+  },
+  "full_test_metrics": {
+    "macro_f1": 0.7013,
+    "accuracy": 0.8877,
+    "f1_CLEAN": 0.9445,
+    "f1_OFFENSIVE": 0.4994,
+    "recall_OFFENSIVE": 0.4505,
+    "f1_HATE": 0.6601
+  },
+  "unseen_test_metrics": {
+    "macro_f1": 0.6993
+  },
+  "delta_leakage": 0.0021
+}
