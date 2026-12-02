@@ -1,0 +1,28 @@
+{
+  "exp_id": "E_FINAL_PHOBERT",
+  "author": "Lam+Dung+Yen",
+  "backbone": "vinai/phobert-base-v2",
+  "seed": 42,
+  "epochs_configured": 8,
+  "best_epoch": 4,
+  "preprocessing": "Teencode v2 + Elongation (PyVi)",
+  "architecture": "ViHSDMultiLayerMSDClassifier (4-Layer + Attn/Mean + 5-MSD)",
+  "loss_fn": "cb_focal (gamma=1.5, ls=0.05)",
+  "postprocessing": "Dev Threshold Tuning [1.0, 0.9, 1.0]",
+  "checkpoint_uri": "checkpoints/E_FINAL_PHOBERT_s42",
+  "dev_metrics": {
+    "macro_f1": 0.71
+  },
+  "full_test_metrics": {
+    "macro_f1": 0.69541,
+    "accuracy": 0.878,
+    "f1_OFFENSIVE": 0.500561,
+    "recall_OFFENSIVE": 0.502252,
+    "f1_HATE": 0.645025
+  },
+  "unseen_test_metrics": {
+    "macro_f1": 0.690792
+  },
+  "raw_argmax_full_f1": 0.694969,
+  "delta_leakage": 0.004618000000000011
+}

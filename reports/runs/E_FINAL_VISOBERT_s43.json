@@ -1,0 +1,28 @@
+{
+  "exp_id": "E_FINAL_VISOBERT",
+  "author": "Lam+Dung+Yen",
+  "backbone": "uitnlp/visobert",
+  "seed": 43,
+  "epochs_configured": 8,
+  "best_epoch": 7,
+  "preprocessing": "Teencode v2 + Elongation (Raw Subword)",
+  "architecture": "ViHSDMultiLayerMSDClassifier (4-Layer + Attn/Mean + 5-MSD)",
+  "loss_fn": "cb_focal (gamma=1.5, ls=0.05)",
+  "postprocessing": "Dev Threshold Tuning [1.0, 1.6, 1.3]",
+  "checkpoint_uri": "checkpoints/E_FINAL_VISOBERT_s43_checkpoint.zip",
+  "dev_metrics": {
+    "macro_f1": 0.68
+  },
+  "full_test_metrics": {
+    "macro_f1": 0.658174,
+    "accuracy": 0.865,
+    "f1_OFFENSIVE": 0.443169,
+    "recall_OFFENSIVE": 0.434685,
+    "f1_HATE": 0.595989
+  },
+  "unseen_test_metrics": {
+    "macro_f1": 0.657137
+  },
+  "raw_argmax_full_f1": 0.658204,
+  "delta_leakage": 0.0010370000000000656
+}

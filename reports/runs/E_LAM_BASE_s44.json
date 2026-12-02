@@ -1,0 +1,28 @@
+{
+  "exp_id": "E_LAM_BASE",
+  "author": "Lam",
+  "backbone": "vinai/phobert-base-v2",
+  "seed": 44,
+  "epochs_configured": 8,
+  "best_epoch": 8,
+  "train_seconds": 1489.7,
+  "preprocessing": "shared (NFC, URL/USER, emoji, PyVi)",
+  "architecture": "PhoBERT-base-v2 (Linear Head)",
+  "loss_fn": "CrossEntropy (Cosine LR, EarlyStop)",
+  "postprocessing": "argmax",
+  "checkpoint_uri": "checkpoints/E_LAM_BASE_s44",
+  "dev_metrics": {
+    "macro_f1": 0.691694
+  },
+  "full_test_metrics": {
+    "macro_f1": 0.657331,
+    "accuracy": 0.872455,
+    "f1_OFFENSIVE": 0.412107,
+    "recall_OFFENSIVE": 0.0,
+    "f1_HATE": 0.621662
+  },
+  "unseen_test_metrics": {
+    "macro_f1": 0.654822
+  },
+  "delta_leakage": 0.0025089999999999835
+}
