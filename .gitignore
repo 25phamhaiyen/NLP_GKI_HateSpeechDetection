@@ -3,3 +3,9 @@ checkpoints/
 *.ckpt
 *.pth
 *.pt
+
+# Private lecturer datasets (NEVER commit or push)
+data_private/
+*.xlsx
+predictions_external*
+work_lam_nb*

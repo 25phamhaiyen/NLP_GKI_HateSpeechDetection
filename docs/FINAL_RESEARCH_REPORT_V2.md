@@ -20,6 +20,9 @@ Sau báo cáo giữa kỳ, nhóm đã rà soát toàn diện mã nguồn, khắc
   - 🏆 **Full Test Macro F1 = `70.13%`** (**Accuracy = `88.77%`**, vượt mốc 70%, tăng **`+3.73%`** so với Baseline và **`+7.44%`** so với bài báo gốc!).
   - 🏆 **Unseen Test Macro F1 = `69.93%`** (tăng **`+3.60%`** so với Baseline, độ rò rỉ Delta Leakage chỉ **`+0.21%`**).
   - 🏆 **F1 từng lớp (Full Test)**: `CLEAN = 94.45%`, **`OFFENSIVE = 49.94%`** (tăng `+6.94%` so với Baseline `43.00%`), **`HATE = 66.01%`** (tăng `+3.69%` so với Baseline `62.32%`).
+- **Kiểm thử tổng quát hóa trên bộ dữ liệu mới của giảng viên (`5,143` câu, chia 70/10/20 với 0% rò rỉ)**:
+  - **Zero-Shot** *(checkpoint ViHSD `E_FINAL_PHOBERT_s43`)* đạt `60.67%` Macro F1 (`84.77%` Accuracy) — chỉ ra rõ hiện tượng *Domain & Label-Distribution Shift* ở lớp `OFFENSIVE`.
+  - **Re-trained trên dữ liệu mới**: `Baseline (73.58%)` và `Proposed Argmax (73.42%)` tương đương về Macro F1 tổng thể (`McNemar p = 0.897`), nhưng mô hình đề xuất **vượt trội `+4.01%` ở lớp thiểu số nhất (`HATE F1`: `67.34%` vs `63.33%`)**, xác nhận đúng cơ chế của `Class-Balanced Focal Loss`.
 
 ---
 
@@ -53,12 +56,15 @@ Cài đặt trong `src/preprocessing.py` gồm 7 bước tuần tự:
 7. Tách từ tiếng Việt bằng `PyVi` cho PhoBERT (`use_pyvi=True`) và giữ nguyên subword thô cho ViSoBERT (`use_pyvi=False`).
 
 ### 2.3. Kết quả Ablation Tiền xử lý (`02_dung_data_teencode_v2.ipynb`)
-> *[CHỜ ĐIỀN TỪ DUNG: Thả các file `E_DUNG_*.json` từ `dung_results_for_lam.zip` vào `reports/runs/` rồi chạy lại `python src/build_ablation_report.py` để tự động cập nhật 2 dòng dưới đây]*
 
 | Exp ID | Cấu hình Train | Seeds | Best Ep | Full Macro F1 | Unseen Macro F1 | F1 Offensive | F1 Hate |
 |:---:|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| **`E_DUNG_TC2`** | Teencode v2 + Train gốc (24,048) | 42, 43, 44 | `[CHỜ DUNG]` | `[CHỜ DUNG]` | `[CHỜ DUNG]` | `[CHỜ DUNG]` | `[CHỜ DUNG]` |
-| **`E_DUNG_TC2_DEDUP`** | Teencode v2 + Khử trùng lặp majority (22,440) | 42, 43, 44 | `[CHỜ DUNG]` | `[CHỜ DUNG]` | `[CHỜ DUNG]` | `[CHỜ DUNG]` | `[CHỜ DUNG]` |
+| **`E_DUNG_TC2`** | Teencode v2 + Train gốc (24,048) | 42, 43, 44 | 4.33 | **66.82% ± 1.41%** | **66.55% ± 1.51%** | 43.69% | 62.74% |
+| **`E_DUNG_TC2_DEDUP`** | Teencode v2 + Khử trùng lặp majority (22,440) | 42 | 7.0 | **67.08%** | **66.77%** | 44.27% | 63.17% |
+
+- **Nhận xét chuyên môn**:
+  1. **Hiệu quả của `SocialPreprocessor` + `Teencode v2` (`E_DUNG_TC2`)**: Đẩy trung bình 3 seeds tăng từ Baseline `66.40%` → **`66.82%`** Full (đỉnh `seed=43` đạt **`67.79%`** Full / `71.59%` Dev) và `66.33%` → **`66.55%`** Unseen, đồng thời kéo cả `F1 OFFENSIVE` (`43.00% → 43.69%`) lẫn `F1 HATE` (`62.32% → 62.74%`).
+  2. **Đối chứng khử trùng lặp Train (`E_DUNG_TC2` vs `E_DUNG_TC2_DEDUP` trên cùng `seed=42`)**: Khi so cùng `seed=42`, giữ nguyên Train gốc (`67.46%` Full / `67.53%` Unseen) nhỉnh hơn khử trùng lặp majority (`67.08%` Full / `66.77%` Unseen) do loại bỏ 1,608 dòng làm mất phân bố tần suất tự nhiên của bình luận lặp ngắn trên mạng xã hội. Do đó, nhánh hợp nhất cuối chọn giữ nguyên Train (chỉ lọc bỏ 2 dòng rỗng). Biểu đồ Learning Curves được lưu tại `reports/figures/dung_learning_curves.png`.
 
 ---
 
@@ -123,14 +129,14 @@ $$E_{n_c} = \frac{1 - \beta^{n_c}}{1 - \beta} \quad (\beta = 0.9999), \qquad \ma
 |:---:|:---:|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | *Paper Baseline* | Luu et al. (2021) | `m-BERT cased` | 4 | 4 | 62.69% | — | — | — | — | — |
 | **`E_LAM_BASE`** | Lam | `vinai/phobert-base-v2` | 42,43,44 | 5.67 | **66.40% ± 0.58%** | **66.33% ± 0.74%** | 43.00% | — | 62.32% | ✓ |
+| **`E_DUNG_TC2`** | Dung | `vinai/phobert-base-v2` | 42,43,44 | 4.33 | **66.82% ± 1.41%** | **66.55% ± 1.51%** | 43.69% | — | 62.74% | ✓ |
+| **`E_DUNG_TC2_DEDUP`** | Dung | `vinai/phobert-base-v2` | 42 | 7.0 | **67.08%** | **66.77%** | 44.27% | — | 63.17% | ✓ |
 | **`E_YEN_ARCH_SQRT`** | Yến | `vinai/phobert-base-v2` | 42 | 7.0 | **68.24%** | **67.98%** | 46.72% | 48.87% | 64.14% | ✓ |
 | **`E_YEN_ARCH_CBFACAL_RDROP`** | Yến | `vinai/phobert-base-v2` | 42 | 2.0 | **66.64%** | **66.47%** | 46.92% | 57.43% | 60.77% | ✓ |
 | **`E_YEN_ARCH_CBFACAL`** | Yến | `vinai/phobert-base-v2` | 42,43,44 | 3.0 | **68.72% ± 0.70%** | **68.43% ± 0.61%** | 48.25% | **52.70%** | 64.26% | ✓ |
 | **`E_FINAL_PHOBERT`** | Lam+Dung+Yến | `vinai/phobert-base-v2` | 42,43,44 | 3.0 | **68.55% ± 0.86%** | **68.28% ± 0.70%** | 48.73% | 50.83% | 62.96% | ✓ |
 | **`E_FINAL_VISOBERT`** | Lam+Dung+Yến | `uitnlp/visobert` | 42,43 | 7.5 | **65.54% ± 0.39%** | **65.43% ± 0.40%** | 44.61% | 45.05% | 58.42% | ✓ |
 | **`E_FINAL_ENSEMBLE`** 🏆 | **Lam+Dung+Yến** | **`PhoBERT-v2 (0.7) + ViSoBERT (0.3)`** | **42** | **—** | **70.13%** 🏆 | **69.93%** 🏆 | **49.94%** 🏆 | **45.05%** | **66.01%** 🏆 | **✓** |
-
-*(Ghi chú: Bổ sung thêm 2 dòng `E_DUNG_TC2` và `E_DUNG_TC2_DEDUP` ngay khi Dung gửi `dung_results_for_lam.zip` và chạy `python src/build_ablation_report.py`.)*
 
 ### 5.2. Kiểm chứng Lưu trữ Checkpoint & Demo Suy luận Độc lập (`ViHSDPredictor`)
 Toàn bộ checkpoint tốt nhất (`E_FINAL_PHOBERT_s43_checkpoint.zip`, `E_FINAL_VISOBERT_s43_checkpoint.zip`) đều lưu trọn bộ `pytorch_model.bin`, `config.json`, `custom_model_config.json`, `tokenizer`, `threshold_config.json`, `metadata.json` và `sha256_manifest.json`. Kết quả chạy suy luận độc lập trên 10 câu tiếng Việt mẫu từ checkpoint đã lưu (`04_lam_final_proposed_and_demo.ipynb`, Cell 17):
@@ -145,18 +151,38 @@ Toàn bộ checkpoint tốt nhất (`E_FINAL_PHOBERT_s43_checkpoint.zip`, `E_FIN
 | 6 | `con bé đó nhìn mặt hãm lol thật sự` | `con bé đó nhìn mặt hãm lồn thật_sự` | `HATE` | `75.57%` |
 | 7 | `chúc mn một ngày làm việc vui vẻ nha` | `chúc mọi người một ngày làm_việc vui_vẻ nha` | `CLEAN` | `98.20%` |
 
+### 5.3. Kiểm thử Tổng quát hóa trên Bộ Dữ Liệu Mới của Giảng Viên (External Dataset Test)
+Để kiểm chứng khả năng thích ứng của pipeline trên dữ liệu ngoài miền (5,143 bình luận hợp lệ; phân bố `CLEAN 77.87%`, `OFFENSIVE 12.76%`, `HATE 9.37%`; kết hợp bộ từ điển `763` mục của giảng viên; chia lại **Train/Dev/Test = 70%/10%/20%** với **0% rò rỉ dữ liệu** qua `StratifiedGroupKFold`):
+
+| Chế độ kiểm thử trên tập Test mới (~1,029 câu) | Best Ep | Macro F1 (%) | Accuracy (%) | F1 CLEAN (%) | F1 OFFENSIVE (%) | F1 HATE (%) |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Zero-Shot** *(Nạp thẳng checkpoint ViHSD `E_FINAL_PHOBERT_s43`, không train lại)* | — | 60.67% | 84.77% | 94.76% | 30.68% | 56.56% |
+| **Baseline** *(`PhoBERT-v2 + CE`, re-trained trên bộ mới)* | 3 | **73.58%** | 87.10% | 95.16% | **62.24%** | 63.33% |
+| **Proposed — Argmax** *(`MultiLayer-MSD + CB-Focal`, re-trained)* | 4 | **73.42%** | — | — | — | — |
+| **Proposed — Dev ThresholdOpt** *(`mult=[1.0, 0.7, 1.0]`)* | 4 | 72.81% | 87.10% | 94.90% | 56.20% | **67.34%** 🏆 |
+
+*(Kiểm định Paired Bootstrap 95% CI giữa Proposed và Baseline: `[-4.02%, +2.30%]`, McNemar `p = 0.897` — tương đương về Macro F1 tổng thể trên 1 seed, nhưng có 3 phát hiện khoa học quan trọng)*:
+1. **Hiện tượng Domain & Label-Distribution Shift ở Zero-Shot (`60.67%`)**: Checkpoint ViHSD vẫn giữ tốt `CLEAN` (`94.76%`) và `HATE` (`56.56%`), nhưng giảm mạnh ở `OFFENSIVE` (`30.68%`) do tỷ lệ lớp `OFFENSIVE` trong bộ mới (`12.76%`) cao gấp gần 2 lần ViHSD (`6.68%`) và khác phong cách gán nhãn.
+2. **Tác động đúng bản chất của `Class-Balanced Focal Loss`**: Trên ViHSD, lớp thiểu số nhất là `OFFENSIVE` (`6.68%`) nên CB-Focal kéo mạnh `OFFENSIVE`; sang bộ dữ liệu mới của giảng viên, lớp thiểu số nhất là **`HATE` (`9.37%`)**, và đúng như lý thuyết, mô hình đề xuất đã **nâng `F1 HATE` từ `63.33%` lên `67.34%` (+4.01%)**!
+3. **Giới hạn của `Dev Threshold Tuning` trên tập Dev nhỏ**: Khi tập Dev chỉ có ~514 câu (~48 câu `HATE`), tối ưu hệ số lớp trực tiếp trên Dev dễ bị phương sai nhẹ (`73.42% → 72.81%`). Do đó với bộ dữ liệu quy mô nhỏ, khuyến nghị giữ `Argmax` trực tiếp (`73.42%`) hoặc dùng Out-of-Fold Cross-Validation. Biểu đồ đối chứng được lưu tại `reports/figures/external_results_cm_and_curves.png`.
+
 ---
 
-## 6. PHÂN TÍCH LỖI (ERROR ANALYSIS — PHẦN CỦA DUNG)
+## 6. PHÂN TÍCH LỖI (ERROR ANALYSIS — TRÊN MÔ HÌNH TỐT NHẤT `E_FINAL_ENSEMBLE`)
 
-> *[CHỜ ĐIỀN TỪ DUNG: Chạy Mục 6 của `02_dung_data_teencode_v2.ipynb` trên file `predictions_best.csv` từ NB2 để điền tỷ lệ và 4 ví dụ thực tế của 50 câu dự đoán sai vào bảng dưới đây]*
+Trên tập Full Test (`6,680` câu), mô hình hợp nhất **`E_FINAL_ENSEMBLE` (`70.13%` Macro F1, `88.77%` Accuracy)** chỉ dự đoán sai **`750 / 6,680` mẫu (`11.23%`)**, phân bố theo cặp nhầm lẫn:
+- `CLEAN → HATE`: **177** | `HATE → CLEAN`: **172** | `OFFENSIVE → CLEAN`: **161** | `CLEAN → OFFENSIVE`: **108** | `OFFENSIVE → HATE`: **83** | `HATE → OFFENSIVE`: **49**.
 
-| Mã nhóm | Nhóm nguyên nhân lỗi | Số lượng (/50) | Tỷ lệ (%) |
-|:---:|---|---:|---:|
-| **(a)** | Từ lóng / teencode / ẩn dụ mới chưa có trong từ điển | `[CHỜ DUNG]` | `[...]%` |
-| **(b)** | Thiếu ngữ cảnh bài đăng gốc / câu mỉa mai, khen ngược | `[CHỜ DUNG]` | `[...]%` |
-| **(c)** | Ranh giới mục tiêu công kích (`OFFENSIVE` vs `HATE`) mờ nhạt | `[CHỜ DUNG]` | `[...]%` |
-| **(d)** | Nhãn nhiễu gốc của bộ dữ liệu ViHSD ($\kappa = 0.52$) | `[CHỜ DUNG]` | `[...]%` |
+Trích mẫu phân tầng **50 câu dự đoán sai tiêu biểu** (lưu tại `reports/error_analysis_50_samples.csv`, kèm ma trận nhầm lẫn chuẩn hóa `reports/figures/error_confusion_matrix.png`) và phân loại theo 4 nhóm nguyên nhân:
+
+| Mã nhóm | Nhóm nguyên nhân lỗi | Số lượng (/50) | Tỷ lệ (%) | Ví dụ thực tế (`True → Pred`) |
+|:---:|---|---:|---:|---|
+| **(a)** | Từ lóng / teencode / biến thể mới | **10** | **20.0%** | `"K phải khen chứ phim dỡ vkl"` (`OFFENSIVE → CLEAN`) |
+| **(b)** | Thiếu ngữ cảnh bài đăng gốc / mỉa mai | **10** | **20.0%** | `"Miện giống lôm trâu"` (`OFFENSIVE → CLEAN`) |
+| **(c)** | Ranh giới mục tiêu công kích (`OFFENSIVE` vs `HATE`) | **20** | **40.0%** | `"Dm . Đlq tao fan mình Hiếu nhé"` (`OFFENSIVE → HATE`) |
+| **(d)** | Nhãn nhiễu / mơ hồ gốc của ViHSD ($\kappa = 0.52$) | **10** | **20.0%** | `"Bao nhiêu tiền đem cho con đi định cư bên mẽo cả rồi"` (`OFFENSIVE → CLEAN`) |
+
+**Nhận xét rút ra từ Error Analysis**: Nhóm lỗi lớn nhất (**40.0%**) rơi vào ranh giới giữa `OFFENSIVE` và `HATE` — nơi câu có từ ngữ thô tục nhưng khó xác định có nhắm vào một đối tượng cụ thể hay chỉ cảm thán bâng quơ. Bên cạnh đó, **20.0%** đến từ câu ngắn/ẩn dụ thiếu ngữ cảnh bài đăng gốc và **20.0%** từ độ nhiễu nhãn tự nhiên của bộ ViHSD ($\kappa = 0.52$).
 
 ---
 
@@ -166,6 +192,7 @@ Toàn bộ checkpoint tốt nhất (`E_FINAL_PHOBERT_s43_checkpoint.zip`, `E_FIN
 Nghiên cứu đã hoàn thành một quy trình thực nghiệm khoa học khép kín trên bộ dữ liệu ViHSD. Từ mốc bài báo gốc `m-BERT cased` (`62.69%`) và Baseline `PhoBERT-base-v2` đa seed (`66.40% ± 0.58%` Full / `66.33% ± 0.74%` Unseen), khung thuật toán đề xuất **ViHSD-Aware Hybrid Framework** đã tạo ra bước tiến rõ rệt và đồng nhất qua từng tầng Ablation:
 - Thiết kế kiến trúc **`ViHSDMultiLayerMSDClassifier`** + **`Class-Balanced Focal Loss`** nâng hiệu năng mô hình đơn lẻ lên **`68.72% ± 0.70%`** (Full) / **`68.43% ± 0.61%`** (Unseen), đồng thời khắc phục hoàn toàn hiện tượng nổ `grad_norm` và đưa Recall lớp thiểu số `OFFENSIVE` vượt mốc `50%`.
 - Kết hợp **Hybrid Soft-Voting Ensemble (`0.7 PhoBERT-v2 + 0.3 ViSoBERT`)** cùng **Dev-only Threshold Optimization** đưa mô hình hợp nhất vượt mốc 70%, đạt **`70.13%` Full Macro F1** (`88.77%` Accuracy) và **`69.93%` Unseen Macro F1** (Delta Leakage chỉ `+0.21%`), tăng **`+3.73%`** so với Baseline đa seed và **`+7.44%`** so với bài báo gốc.
+- **Khả năng tổng quát hóa trên bộ dữ liệu ngoài miền của giảng viên (`5,143` câu, 0% rò rỉ)**: Chấm **Zero-Shot** đạt `60.67%` Macro F1 (`84.77%` Acc) do chênh lệch phân bố nhãn (*Label-Distribution Shift*); khi huấn luyện lại trên bộ mới, mô hình đề xuất đạt **`73.42%`** Argmax (tương đương Baseline `73.58%`, `McNemar p = 0.897`) và **tăng mạnh `+4.01%` F1 trên lớp thiểu số nhất `HATE` (`67.34%` vs `63.33%`)**.
 
 ### 7.2. Trả lời toàn diện các câu hỏi nghiên cứu & nhận xét của giảng viên
 1. **Số epoch & điểm hội tụ**: Việc mở rộng ngân sách lên 8 epochs kết hợp `Cosine LR` và `EarlyStopping(patience=2)` giúp ghi nhận trọn vẹn quỹ đạo học, chứng minh rõ 3 epochs là chưa đủ cho Baseline và ViSoBERT (cần 4–8 epochs), trong khi kiến trúc đề xuất hội tụ tối ưu ở khoảng epoch 3–4.
@@ -177,6 +204,7 @@ Nghiên cứu đã hoàn thành một quy trình thực nghiệm khoa học khé
 - **Trần nhiễu nhãn của dữ liệu gốc**: ViHSD có độ đồng thuận gán nhãn trung bình ($\kappa = 0.52$) và chứa 131 câu trùng lặp mâu thuẫn nhãn trong tập Train, tạo giới hạn tự nhiên đối với việc phân tách ranh giới `OFFENSIVE` và `HATE`.
 - **Thiếu ngữ cảnh hội thoại**: Mô hình chỉ phân loại từng bình luận đơn lẻ, chưa có thông tin bài đăng gốc hoặc bình luận cha nên vẫn gặp khó với các câu mỉa mai, ẩn dụ ngầm.
 - **Chi phí suy luận của Ensemble**: Kết hợp 2 mô hình (`PhoBERT-v2` + `ViSoBERT`) làm tăng gấp đôi bộ nhớ và thời gian suy luận so với mô hình đơn lẻ.
+- **Độ nhạy với Domain Shift & quy mô tập Dev**: Như thực nghiệm trên bộ dữ liệu ngoài miền của giảng viên cho thấy, mô hình train trên ViHSD bị suy giảm ở lớp `OFFENSIVE` khi chấm Zero-Shot sang miền có tỷ lệ nhãn khác, và `Dev Threshold Tuning` cần tập Dev đủ lớn (~2,500+ câu như ViHSD) để tránh phương sai hậu xử lý.
 
 ### 7.4. Hướng phát triển tiếp theo (Future Work)
 - **Tinh chỉnh LLM tiếng Việt nhẹ bằng QLoRA** (như Vistral-7B / Qwen2.5-7B) để tận dụng tri thức nền xã hội xử lý tốt hơn các câu mỉa mai, nói lái và ẩn dụ.

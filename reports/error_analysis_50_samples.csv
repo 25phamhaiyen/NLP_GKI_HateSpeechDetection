@@ -1,0 +1,51 @@
+﻿free_text,true_name,pred_name,error_pair,error_category
+Bao nhiêu tiền đem cho con đi định cư bên mẽo cả rồi,OFFENSIVE,CLEAN,OFFENSIVE -> CLEAN,(d) Nhãn nhiễu / mơ hồ gốc của ViHSD (kappa=0.52)
+Miện giống lôm trâu,OFFENSIVE,CLEAN,OFFENSIVE -> CLEAN,(b) Thiếu ngữ cảnh hội thoại / mỉa mai
+K phải khen chứ phim dỡ vkl,OFFENSIVE,CLEAN,OFFENSIVE -> CLEAN,(a) Từ lóng / teencode / biến thể mới
+Moá.,OFFENSIVE,CLEAN,OFFENSIVE -> CLEAN,(b) Thiếu ngữ cảnh hội thoại / mỉa mai
+Nghiệp Quật,OFFENSIVE,CLEAN,OFFENSIVE -> CLEAN,(b) Thiếu ngữ cảnh hội thoại / mỉa mai
+Toang thực sự 😐,OFFENSIVE,CLEAN,OFFENSIVE -> CLEAN,(b) Thiếu ngữ cảnh hội thoại / mỉa mai
+Anh em yếu sly ib,OFFENSIVE,CLEAN,OFFENSIVE -> CLEAN,(b) Thiếu ngữ cảnh hội thoại / mỉa mai
+Thời trang với thời chủng nhìn mất hết cảm tình 😬😬,OFFENSIVE,CLEAN,OFFENSIVE -> CLEAN,(d) Nhãn nhiễu / mơ hồ gốc của ViHSD (kappa=0.52)
+Sa sỉ phẩm k đánh thuế mạnh thì để làm ccc gì :v,OFFENSIVE,CLEAN,OFFENSIVE -> CLEAN,(a) Từ lóng / teencode / biến thể mới
+ung thư giờ đó mà,OFFENSIVE,CLEAN,OFFENSIVE -> CLEAN,(b) Thiếu ngữ cảnh hội thoại / mỉa mai
+toàn các cô gái ngồi xổm trym quệt đất ạ..,OFFENSIVE,CLEAN,OFFENSIVE -> CLEAN,(d) Nhãn nhiễu / mơ hồ gốc của ViHSD (kappa=0.52)
+trời,OFFENSIVE,CLEAN,OFFENSIVE -> CLEAN,(b) Thiếu ngữ cảnh hội thoại / mỉa mai
+"Mikhai chốp còn biết nhảu khỏi tàu đắm,chứ bọn này đéo nhẩy đâu,ảo thuật gia và phim ở hollywood phải gọi bằng ""Cụ""🤣",OFFENSIVE,CLEAN,OFFENSIVE -> CLEAN,(a) Từ lóng / teencode / biến thể mới
+"Cô ba chở vàng qua mỹ :)) nghe hư cấu vl,mày vào xem ký sự 30/4 đi nhé",OFFENSIVE,CLEAN,OFFENSIVE -> CLEAN,(a) Từ lóng / teencode / biến thể mới
+Con trai làm trưởng phòng kế toán nữa thì quả là một dân tộc Hạnh Fúck,OFFENSIVE,CLEAN,OFFENSIVE -> CLEAN,(d) Nhãn nhiễu / mơ hồ gốc của ViHSD (kappa=0.52)
+Dm . Đlq tao fan mình Hiếu nhé,OFFENSIVE,HATE,OFFENSIVE -> HATE,(c) Ranh giới mục tiêu công kích (OFFENSIVE vs HATE)
+GAM thua cái củ cặc nhé !!,OFFENSIVE,HATE,OFFENSIVE -> HATE,(c) Ranh giới mục tiêu công kích (OFFENSIVE vs HATE)
+Sao già xap xuong lô roi ma len mang chui chi vay that la xau hô,OFFENSIVE,HATE,OFFENSIVE -> HATE,(c) Ranh giới mục tiêu công kích (OFFENSIVE vs HATE)
+"Người ta đã xin lỗi rồi sao cứ vào nick người ta xem rồi đăng lên chửi hoài,nó chửi thề thì kệ nó,nó chửi mấy người chửi nó chứ đau có dám đem người VN ra chửi nữa đau mà nhào vào chửi nó cả vô duyên thế",OFFENSIVE,HATE,OFFENSIVE -> HATE,(c) Ranh giới mục tiêu công kích (OFFENSIVE vs HATE)
+Việt Nam thì nó lại là lồn các cậu ạ 🤦🤦,OFFENSIVE,HATE,OFFENSIVE -> HATE,(c) Ranh giới mục tiêu công kích (OFFENSIVE vs HATE)
+Thằng Trung có con *** to lắm,OFFENSIVE,HATE,OFFENSIVE -> HATE,(c) Ranh giới mục tiêu công kích (OFFENSIVE vs HATE)
+"Chửi vô tội vạ mà đéo biết báo từ đời nào rồi,và chỉ phạt các doanh nghiệp mua điện nhưng lại k sử dụng để tránh lãng phí thôi chứ dân dùng bằng nào thu bằng đấy,toàn những con bò",OFFENSIVE,HATE,OFFENSIVE -> HATE,(c) Ranh giới mục tiêu công kích (OFFENSIVE vs HATE)
+"nó ra cái luật trưng dụng lấy đồ của dân mà ko có quyền đòi,chó đẻ thiệt",OFFENSIVE,HATE,OFFENSIVE -> HATE,(c) Ranh giới mục tiêu công kích (OFFENSIVE vs HATE)
+"doanh nghiệp nó sai thì nó bị phạt, còn thằng này thích tống tiền doanh nghiệp thì nó cũng đéo đúng đâu mà gào mồm ăn vạ :)) tưởng ăn đc tiền của ngkhác dễ à",OFFENSIVE,HATE,OFFENSIVE -> HATE,(c) Ranh giới mục tiêu công kích (OFFENSIVE vs HATE)
+"Phải,VN vô số tham nhũng,lại vụ nữa đây,sắp đại hội gì đó",OFFENSIVE,HATE,OFFENSIVE -> HATE,(c) Ranh giới mục tiêu công kích (OFFENSIVE vs HATE)
+nó chơi luật rừng thì mình chơi luật rừng! mạng đổi mạng! đéo phải nói nhiều! Bức xúc làm cc gì,HATE,OFFENSIVE,HATE -> OFFENSIVE,(c) Ranh giới mục tiêu công kích (OFFENSIVE vs HATE)
+Xạo l,HATE,OFFENSIVE,HATE -> OFFENSIVE,(c) Ranh giới mục tiêu công kích (OFFENSIVE vs HATE)
+. ai khịa thầy là chetme đó nha,HATE,OFFENSIVE,HATE -> OFFENSIVE,(c) Ranh giới mục tiêu công kích (OFFENSIVE vs HATE)
+Phim dở vl,HATE,OFFENSIVE,HATE -> OFFENSIVE,(c) Ranh giới mục tiêu công kích (OFFENSIVE vs HATE)
+Lên top chỉ qua được ng ta ủng hộ sau vụ việc thg KICM nhạc dell hay chổ nào,HATE,OFFENSIVE,HATE -> OFFENSIVE,(c) Ranh giới mục tiêu công kích (OFFENSIVE vs HATE)
+Nguyễn Hoàng Lực phục cái máu lồn,HATE,OFFENSIVE,HATE -> OFFENSIVE,(c) Ranh giới mục tiêu công kích (OFFENSIVE vs HATE)
+k rãnh loz làm gì lên xem abe,HATE,OFFENSIVE,HATE -> OFFENSIVE,(c) Ranh giới mục tiêu công kích (OFFENSIVE vs HATE)
+Nguyễn Nhật chuẩn cmnr . nhạc ko nhai nổi. đên bon fan cũng đéo thể yêu thương nổi luôn,HATE,OFFENSIVE,HATE -> OFFENSIVE,(c) Ranh giới mục tiêu công kích (OFFENSIVE vs HATE)
+Quan chức lương thì cũng như ta thôi. Nhưng ng nào ng nấy khi lên làm quan toàn nhà lầu xe hơi. Lạ.,HATE,OFFENSIVE,HATE -> OFFENSIVE,(c) Ranh giới mục tiêu công kích (OFFENSIVE vs HATE)
+Chào thầy ba girl😌nứng vcl,HATE,OFFENSIVE,HATE -> OFFENSIVE,(c) Ranh giới mục tiêu công kích (OFFENSIVE vs HATE)
+dnn thay ba nhieu hok tro` tot vc :L)),CLEAN,OFFENSIVE,CLEAN -> OFFENSIVE,(d) Nhãn nhiễu / mơ hồ gốc của ViHSD (kappa=0.52)
+vào phòng kín cho đấm lại là huề :v chứ rùm ben kiểu này xấu mặt nội bộ hết :v,CLEAN,OFFENSIVE,CLEAN -> OFFENSIVE,(d) Nhãn nhiễu / mơ hồ gốc của ViHSD (kappa=0.52)
+Bê đê hả,CLEAN,OFFENSIVE,CLEAN -> OFFENSIVE,(b) Thiếu ngữ cảnh hội thoại / mỉa mai
+An Nguyen 😒😒😒 đéo biết gì về thời sự cả,CLEAN,OFFENSIVE,CLEAN -> OFFENSIVE,(a) Từ lóng / teencode / biến thể mới
+Nó có lây qua đường máu đéo đâu,CLEAN,OFFENSIVE,CLEAN -> OFFENSIVE,(a) Từ lóng / teencode / biến thể mới
+"Dân phát hiện cục cứt lạ sắp ra, báo cáo câpm trên, cấp trên bảo chờ kinh phí mới dc ỉa",CLEAN,OFFENSIVE,CLEAN -> OFFENSIVE,(d) Nhãn nhiễu / mơ hồ gốc của ViHSD (kappa=0.52)
+Đến cảnh này lại đéo nhịn cười được cmay ạ =)),CLEAN,OFFENSIVE,CLEAN -> OFFENSIVE,(a) Từ lóng / teencode / biến thể mới
+"Thuế thu từ các cty cũng có nguồn gốc từ lao động của tấc cả các thành viên của cty, từ chủ tới công nhân. Đéo có nhân viên, công nhân cty có hoạt động được ko. Thuế vat là thuế do người tiêu dùng cuối cùng trả. Doanh nghiệp chỉ thu hộ cho nhà nước. Nghĩa là người dân phải ghánh chịu tấc cả các loại thuế, phí.",CLEAN,OFFENSIVE,CLEAN -> OFFENSIVE,(a) Từ lóng / teencode / biến thể mới
+Lê Hoàng Trần :V vãi cả lý luận và đổ thừa !VN ta có đảng quang vinh lãnh đạo mà ko khắc phục được mấy cái cỏn con vậy à ?,CLEAN,HATE,CLEAN -> HATE,(b) Thiếu ngữ cảnh hội thoại / mỉa mai
+"Phải nói có sách mách có chứng thế thì nhiều người mới biết được đâu là ngụy đâu là chính, đâu là ngu dốt đâu là văn minh..",CLEAN,HATE,CLEAN -> HATE,(a) Từ lóng / teencode / biến thể mới
+Im ngay đi cái thằng suốt ngày chỉ đc cái nói đúng,CLEAN,HATE,CLEAN -> HATE,(d) Nhãn nhiễu / mơ hồ gốc của ViHSD (kappa=0.52)
+"Trung quốc hóa việt nam ah. Không đủ trình độ mà xuất khẩu lao động cho cả các thị trường khó tính như Nhật, Úc... sao.",CLEAN,HATE,CLEAN -> HATE,(d) Nhãn nhiễu / mơ hồ gốc của ViHSD (kappa=0.52)
+"Của bà này chuyển giới hả mn , xin hỏi ngu",CLEAN,HATE,CLEAN -> HATE,(a) Từ lóng / teencode / biến thể mới
+Abe chơi dơ,CLEAN,HATE,CLEAN -> HATE,(b) Thiếu ngữ cảnh hội thoại / mỉa mai
+Nhịn tham nhũng sẽ có lợi hơn cho các lãnh đạo Việt Nam .,CLEAN,HATE,CLEAN -> HATE,(d) Nhãn nhiễu / mơ hồ gốc của ViHSD (kappa=0.52)

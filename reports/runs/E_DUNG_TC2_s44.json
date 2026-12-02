@@ -1,0 +1,27 @@
+{
+  "exp_id": "E_DUNG_TC2",
+  "author": "Dung",
+  "backbone": "vinai/phobert-base-v2",
+  "seed": 44,
+  "epochs_configured": 8,
+  "best_epoch": 2,
+  "preprocessing": "Teencode v2 + Elongation (Train 24,048)",
+  "architecture": "PhoBERT-base-v2 (Linear Head)",
+  "loss_fn": "CrossEntropy (Cosine LR, EarlyStop)",
+  "postprocessing": "argmax",
+  "checkpoint_uri": "checkpoints/E_DUNG_TC2_s44_checkpoint.zip",
+  "dev_metrics": {
+    "macro_f1": 0.6986
+  },
+  "full_test_metrics": {
+    "macro_f1": 0.652,
+    "accuracy": 0.8777,
+    "f1_OFFENSIVE": 0.3915,
+    "recall_OFFENSIVE": 0.0,
+    "f1_HATE": 0.6234
+  },
+  "unseen_test_metrics": {
+    "macro_f1": 0.6481
+  },
+  "delta_leakage": 0.0039000000000000146
+}
